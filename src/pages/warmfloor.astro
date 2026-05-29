@@ -1,0 +1,503 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { path } from '../utils/url';
+
+const phone = '314.202.5540';
+const tel = 'tel:+13142025540';
+const emailMailto = 'mailto:sales@stableheat.com';
+const orderMailto = `mailto:sales@stableheat.com?subject=${encodeURIComponent('Bathroom Kit order')}`;
+
+const experience = [
+  {
+    icon: 'clock',
+    title: 'Warm before you are',
+    body: 'Put it on a schedule and the floor is already warm when your alarm goes off. The loud wall heater you flip on while brushing your teeth can finally retire.',
+  },
+  {
+    icon: 'volume-xmark',
+    title: "You feel it, you don't hear it",
+    body: 'No ductwork and no blower means no forced-air dust and no dryness. Warmth rises evenly from the floor instead of blowing across a cold room.',
+  },
+  {
+    icon: 'layer-group',
+    title: 'Hidden under the tile',
+    body: 'The element adds about a sixteenth of an inch under your finish floor. Once the tile is set, there is nothing to see and nothing to maintain.',
+  },
+  {
+    icon: 'shield-halved',
+    title: 'Safe with water and rugs',
+    body: 'Low voltage and factory-sealed for wet rooms. Because the element self-regulates, bath mats, vanities, and rugs never create a hot spot.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Tell us about your room',
+    body: "Call us with your bathroom's square footage and finish floor. We size the kit with you in about five minutes.",
+  },
+  {
+    title: 'Your kit ships ready to install',
+    body: 'The bathroom kit arrives with the heating element, a smart thermostat with floor sensor, and the hardware to set it.',
+  },
+  {
+    title: 'It goes in with the tile',
+    body: 'Your tile setter rolls it out during the install. Then you turn it on, set a schedule, and forget it is there.',
+  },
+];
+
+const includes = [
+  'Self-regulating heating element',
+  'Smart programmable thermostat with floor sensor',
+  'Power leads, end seals, and install hardware',
+  'Step-by-step installation guide',
+];
+
+const faqs = [
+  {
+    q: 'Does it work with my floors?',
+    a: 'Radiant goes in during a tile or floor install, so it is ideal for a remodel or a new build. If you are not pulling up the floor right now, call us and we will walk through your options.',
+  },
+  {
+    q: 'Is it expensive to run?',
+    a: 'While it is heating, a bathroom draws about the same as a few light bulbs, and the self-regulating element eases off once the floor is warm. Most owners run it on a morning and evening schedule.',
+  },
+  {
+    q: 'What if a bath mat or vanity sits on top?',
+    a: 'That is fine. Ordinary cable systems can overheat under cover, but StableHeat self-regulates, so a covered section simply draws less. You design around your life, not around the heater.',
+  },
+  {
+    q: 'Can you size a larger bathroom?',
+    a: 'Yes. The bathroom kit covers up to 30 square feet, which suits a standard bath or powder room. For a larger bathroom or a whole-home plan, call us or sketch the room in the floor planner and we will quote it.',
+  },
+];
+---
+<BaseLayout
+  title="Warm Bathroom Floors — StableHeat Warmfloor Bathroom Kit"
+  description="Self-regulating electric radiant heat that keeps your bathroom tile warm all winter. The StableHeat Bathroom Kit ships ready to install. Call 314.202.5540 to size your room."
+>
+  <section class="page-hero lp-hero">
+    <div class="container">
+      <span class="kicker">Warmfloor for bathrooms</span>
+      <h1>Never step onto a cold bathroom floor again.</h1>
+      <p>StableHeat self-regulating radiant heat hides under your tile and holds it at a steady 78 to 82 degrees all winter. No blower, no noise, no cold mornings. Just a floor that is warm before you are.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={tel}><i class="fa-solid fa-phone" aria-hidden="true"></i> Call {phone}</a>
+        <a class="btn btn-ghost" href="#kit" style="color:#fff; border-color:rgba(255,255,255,0.5);">See the bathroom kit</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container lp-stats-wrap">
+    <div class="lp-stats">
+      <div class="lp-stat">
+        <span class="num">30+</span>
+        <span class="lbl">years designing self-regulating radiant</span>
+      </div>
+      <div class="lp-stat">
+        <span class="num">78&ndash;82&deg;</span>
+        <span class="lbl">steady floor temperature, set and forget</span>
+      </div>
+      <div class="lp-stat">
+        <span class="num">1/16"</span>
+        <span class="lbl">added under your finish floor</span>
+      </div>
+      <div class="lp-stat">
+        <span class="num">Low&nbsp;voltage</span>
+        <span class="lbl">factory-sealed and moisture-safe</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-kicker">The experience</span>
+        <h2>What a warm floor actually feels like</h2>
+        <p>It is the upgrade owners describe the way other people talk about good knives or a great mattress. Quiet, and better every single morning.</p>
+      </div>
+      <div class="about-grid">
+        {experience.map((item) => (
+          <div class="about-card">
+            <span class="icon"><i class={`fa-solid fa-${item.icon}`} aria-hidden="true"></i></span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-kicker">How it works</span>
+        <h2>From cold tile to warm floor in three steps</h2>
+      </div>
+      <div class="lp-steps">
+        {steps.map((step, i) => (
+          <div class="lp-step">
+            <span class="lp-step-num">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="offer-band" id="kit">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-kicker">The kit</span>
+        <h2>The StableHeat Bathroom Kit</h2>
+        <p>Everything to warm a standard bathroom, bundled and ready for your tile setter.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-includes">
+          <h3>What is in the box</h3>
+          <ul class="offer-list">
+            {includes.map((item) => (
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i> {item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="order-card">
+          <span class="order-from">Bathroom kit, from</span>
+          <div class="order-price">$600</div>
+          <div class="order-cover">Covers up to 30 sq ft, a standard bathroom or powder room.</div>
+          <a class="btn btn-primary order-cta" href={tel}><i class="fa-solid fa-phone" aria-hidden="true"></i> Call to order: {phone}</a>
+          <a class="btn btn-ghost order-cta" href={orderMailto}>Email us to order</a>
+          <p class="order-note">Larger bathroom? We also kit up to 60 and 100 sq ft. Call and we will match the size, or sketch any shape in the <a href={path('/floor-planner/')}>floor planner</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="lp-head">
+        <span class="lp-kicker">Good to know</span>
+        <h2>Questions before you call</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <span class="lp-kicker">Contact us</span>
+      <h2>Call us. We will size your bathroom in five minutes.</h2>
+      <p class="contact-lede">Tell us your square footage and finish floor. We will recommend the right kit, answer anything, and get it shipped. You can order your bathroom kit right over the phone.</p>
+      <a class="phone-cta" href={tel}><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {phone}</a>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href={orderMailto}>Order the bathroom kit</a>
+        <a class="btn btn-ghost" href={emailMailto} style="color:#fff; border-color:rgba(255,255,255,0.5);">Email sales@stableheat.com</a>
+      </div>
+      <p class="contact-meta">St. Louis, MO &middot; Shipping across North America &middot; <a href="https://stepheat.com" target="_blank" rel="noopener">stableheat.com</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero buttons sit on the dark page-hero gradient */
+  .lp-hero .hero-actions { margin-top: 30px; }
+  .lp-hero .btn-primary { background: var(--accent); }
+  .lp-hero .btn-primary:hover { background: #A17641; }
+
+  /* Section intro (centered) + standalone kicker (no global base .kicker exists) */
+  .lp-kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .lp-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+  .lp-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    margin: 8px 0 12px;
+  }
+  .lp-head p {
+    color: var(--ink-2);
+    font-size: 18px;
+    margin: 0;
+  }
+
+  /* Stat strip — pulled up to overlap the hero for a layered landing feel */
+  .lp-stats-wrap {
+    margin-top: -44px;
+    position: relative;
+    z-index: 3;
+  }
+  .lp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .lp-stat {
+    background: var(--surface);
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .lp-stat .num {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 34px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+  .lp-stat .lbl {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  /* How it works */
+  .lp-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .lp-step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .lp-step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .lp-step:nth-child(1) .lp-step-num { background: linear-gradient(135deg, #2E4864, #5A7CA1); }
+  .lp-step:nth-child(2) .lp-step-num { background: linear-gradient(135deg, #5A6F8E, #9CB2CE); }
+  .lp-step:nth-child(3) .lp-step-num { background: linear-gradient(135deg, #B88954, #D9B584); }
+  .lp-step h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .lp-step p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* The offer */
+  .offer-band {
+    background: linear-gradient(135deg, #F3EADA 0%, #E8DBC2 100%);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 56px 0;
+  }
+  .offer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .offer-includes h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--navy);
+    margin: 0 0 14px;
+  }
+  .offer-list { list-style: none; padding: 0; margin: 0; }
+  .offer-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .offer-list i { color: var(--accent); font-size: 14px; margin-top: 5px; flex-shrink: 0; }
+  .order-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .order-from {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .order-price {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin: 6px 0 8px;
+  }
+  .order-cover {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .order-cta { width: 100%; justify-content: center; margin-bottom: 10px; }
+  .order-note {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 14px 0 0;
+    line-height: 1.55;
+  }
+  .order-note a { color: var(--accent); border-bottom: 1px solid rgba(184,137,84,0.35); }
+
+  /* FAQ — native disclosure, no client JS */
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 18px 2px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--navy);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "\002B";
+    color: var(--accent);
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .faq-item[open] summary::after { content: "\2212"; }
+  .faq-item p {
+    margin: 0 0 18px;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 68ch;
+  }
+
+  /* Contact — primary conversion, navy with brand washes */
+  .contact {
+    background: var(--navy);
+    color: #fff;
+    padding: 72px 0;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .contact::before {
+    content: "";
+    position: absolute;
+    right: -140px;
+    top: -140px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,137,84,0.30), transparent 65%);
+  }
+  .contact::after {
+    content: "";
+    position: absolute;
+    left: -120px;
+    bottom: -120px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,138,179,0.28), transparent 65%);
+  }
+  .contact .container { position: relative; z-index: 1; max-width: 780px; }
+  .contact .lp-kicker { color: var(--accent-2); }
+  .contact h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin: 10px 0 14px;
+  }
+  .contact-lede {
+    color: rgba(255,255,255,0.82);
+    font-size: 18px;
+    margin: 0 auto 28px;
+    max-width: 58ch;
+  }
+  .phone-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(34px, 5vw, 52px);
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .phone-cta i { color: var(--accent-2); font-size: 0.62em; }
+  .phone-cta:hover { color: var(--accent-2); }
+  .contact-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .contact-actions .btn-primary { background: var(--accent); }
+  .contact-actions .btn-primary:hover { background: #A17641; }
+  .contact-meta { margin-top: 26px; font-size: 14px; color: rgba(255,255,255,0.6); }
+  .contact-meta a { color: rgba(255,255,255,0.6); border-bottom: 1px solid rgba(255,255,255,0.25); }
+
+  @media (max-width: 860px) {
+    .lp-steps { grid-template-columns: 1fr; }
+    .offer-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 600px) {
+    .lp-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</BaseLayout>
