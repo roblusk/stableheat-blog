@@ -217,9 +217,19 @@ shared `Thumb` component.
 
 ### Brand mark
 
-`fa-temperature-half` — a thermometer. Heating without flames. The mark
-sits inside a subtle cool-to-warm gradient tile (cool blue → bronze) in
-the header and footer.
+The StableHeat roundel — a ring enclosing three rounded horizontal bars
+(top / middle / bottom), rendered by `src/components/BrandMark.astro`. The
+middle bar always carries the brand rust (`#B94E3A`); the ring and outer
+bars are brand navy (`#17324A`) on light surfaces, and white on the dark
+header/footer (`<BrandMark variant="light" />`). It replaces the old Font
+Awesome thermometer.
+
+Official brand colors from the logo sheet: **navy `#17324A`**, **rust
+`#B94E3A`**, plus a 72%-black gray for monochrome use. These are close to
+but not identical to the site palette's `--navy` (`#1A2B47`) and `--accent`
+(`#B88954`); the design system has not been re-tokenized to the exact brand
+hexes, so the logo carries its own literal colors for now. Vector source
+files (`.ai`, `.pdf`) live in the repo-root `brand/` folder (not deployed).
 
 ---
 

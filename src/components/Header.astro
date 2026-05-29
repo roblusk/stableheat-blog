@@ -1,11 +1,12 @@
 ---
 import { path } from '../utils/url';
+import BrandMark from './BrandMark.astro';
 ---
 <header class="site-header">
   <div class="container">
     <a class="brand" href={path('/')}>
       <span class="brand-mark">
-        <i class="fa-solid fa-temperature-half" aria-hidden="true"></i>
+        <BrandMark variant="light" />
       </span>
       <span class="brand-name">Stable<span>Heat</span></span>
     </a>

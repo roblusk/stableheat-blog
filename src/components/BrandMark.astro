@@ -1,0 +1,28 @@
+---
+// The StableHeat roundel: a ring enclosing three rounded bars
+// (top / middle / bottom). The middle bar carries the brand rust.
+// Recreated from the official brand artwork as scalable SVG.
+//   variant="dark"  → navy ring + bars (use on light surfaces)
+//   variant="light" → white ring + bars (use on the navy header/footer)
+// The middle bar is always brand rust in both variants.
+interface Props {
+  variant?: 'light' | 'dark';
+  class?: string;
+}
+const { variant = 'dark', class: className } = Astro.props;
+const NAVY = '#17324A';
+const RUST = '#B94E3A';
+const main = variant === 'light' ? '#FFFFFF' : NAVY;
+---
+<svg
+  class={className}
+  viewBox="0 0 100 100"
+  role="img"
+  aria-label="StableHeat"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <circle cx="50" cy="50" r="45" fill="none" stroke={main} stroke-width="5.5" />
+  <rect x="29" y="35.5" width="42" height="7.5" rx="3.75" fill={main} />
+  <rect x="29" y="46.25" width="42" height="7.5" rx="3.75" fill={RUST} />
+  <rect x="29" y="57" width="42" height="7.5" rx="3.75" fill={main} />
+</svg>
